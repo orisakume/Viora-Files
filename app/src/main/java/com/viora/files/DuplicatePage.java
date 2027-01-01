@@ -37,7 +37,7 @@ final class DuplicatePage extends ExplorerPages {
     Group(List<File> list){
         files=list;files.sort(Comparator.comparingLong(File::lastModified).thenComparing(File::getPath));
         File f=files.get(0);bytes=f.length();type=Math.min(5,1+MainActivity.kind(f,ShareProvider.mime(f)));
-        bucket=bytes>=104857600?0:bytes>=10485760?1:bytes>=1048576?2:bytes>=102400?3:4;
+        bucket=StorageUnits.bucket(bytes);
     }
     int count(){int n=0;for(File f:files)if(selected.contains(f))n++;return n;}
     File representative(){

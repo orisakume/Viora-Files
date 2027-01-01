@@ -47,7 +47,7 @@ final class Organize {
                 }else for(MainActivity.Item i:snapshot){
                     j.tick(0);
                     boolean old=i.modified>0&&i.modified<System.currentTimeMillis()-90L*86400000L;
-                    if(k==1&&old&&i.type==4||k==3&&i.size>50L*1024*1024&&i.file.getPath().startsWith(a.storage+"/Download/")||k==4&&old&&i.type==5)files.add(i.file);
+                    if(k==1&&old&&i.type==4||k==3&&i.size>50*StorageUnits.MB&&i.file.getPath().startsWith(a.storage+"/Download/")||k==4&&old&&i.type==5)files.add(i.file);
                 }
                 return files;
             },files->{

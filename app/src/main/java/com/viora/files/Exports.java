@@ -27,9 +27,7 @@ final class Exports {
     }
     long limit(EditText value,boolean mb){
         String raw=value.getText().toString().trim();if(raw.isEmpty())return 0;
-        double amount=Double.parseDouble(raw)*(mb?1048576:1024);
-        if(!(amount>=1&&amount<=Integer.MAX_VALUE))throw new IllegalArgumentException();
-        return (long)amount;
+        return StorageUnits.target(raw,mb);
     }
     void images(List<File> files){
         v.choose("Image tools",new String[]{"Convert or compress","Create PDF"},n->{

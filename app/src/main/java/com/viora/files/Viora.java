@@ -263,7 +263,7 @@ final class Viora {
             while(paused&&!canceled&&!Thread.currentThread().isInterrupted())SystemClock.sleep(90);
             if(Thread.currentThread().isInterrupted())canceled=true;
             if(canceled)throw new InterruptedIOException("Cancelled");
-            if(SystemClock.uptimeMillis()-last>150){last=SystemClock.uptimeMillis();update.accept(status+(bytes>0?"  ·  "+android.text.format.Formatter.formatShortFileSize(context,bytes):""));}
+            if(SystemClock.uptimeMillis()-last>150){last=SystemClock.uptimeMillis();update.accept(status+(bytes>0?"  ·  "+StorageUnits.format(bytes):""));}
         }
         Context context;
         void step(String label)throws IOException{status=label;last=0;tick(0);}

@@ -2,7 +2,7 @@ plugins { id 'com.android.application' }
 android {
  namespace 'com.viora.files'
  compileSdk 35
- defaultConfig { applicationId 'com.viora.files'; minSdk 29; targetSdk 35; versionCode 7; versionName '1.4.0' }
+ defaultConfig { applicationId 'com.viora.files'; minSdk 29; targetSdk 35; versionCode 8; versionName '1.4.1' }
  compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
 }
 

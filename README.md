@@ -2,7 +2,7 @@
 
 A native Java file manager for Android 10 and newer. Browse files, compare duplicates and work with documents offline.
 
-[Download the 1.4.0 preview APK](https://github.com/orisakume/Viora-Files/releases/download/v1.4.0/Viora-Files-1.4.apk) · [Release notes](https://github.com/orisakume/Viora-Files/releases/tag/v1.4.0)
+[Download the 1.4.1 preview APK](https://github.com/orisakume/Viora-Files/releases/download/v1.4.1/Viora-Files-1.4.1.apk) · [Release notes](https://github.com/orisakume/Viora-Files/releases/tag/v1.4.1)
 
 ## Screenshots
 
@@ -22,6 +22,10 @@ Screenshots from an Android emulator with sample data.
 - Preview and extract ZIP archives, batch rename files, convert images and export PDF pages.
 - Read PDFs, plain text, Markdown and CSV. Office previews show text. Full layouts use the optional separate Collabora Office app.
 - Check file hashes and review suspicious filenames or file types with File Guard.
+
+## Storage measurements
+
+Viora uses decimal units throughout (1 KB = 1,000 bytes, 1 MB = 1,000,000 bytes). The storage meter includes system and private storage. The category breakdown counts indexed files only. Parent folders include their subfolders. Moving files to Recently deleted keeps those files on the device until they are purged.
 
 ## Before installing
 

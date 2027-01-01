@@ -15,8 +15,8 @@ final class StorageGraph extends View {
     final int[] colors;
     StorageGraph(MainActivity a,long[] bytes){
         super(a);this.a=a;sizes=bytes;colors=a.typeColors;
-        total=Math.max(1,a.capacity());used=Math.max(0,total-a.storage.getUsableSpace());
-        long sum=0;for(long size:bytes)sum+=size;indexed=Math.max(1,sum);
+        total=a.capacity();used=StorageUnits.used(total,a.storage.getUsableSpace());
+        long sum=0;for(long size:bytes)sum+=size;indexed=sum;
         setContentDescription(a.capacityText(used)+" used of "+a.capacityText(total));
         setBackground(a.box(a.dark?0xff191525:0xfff2edff,28,true));setClipToOutline(true);
         if(a.ui.enabled()){
@@ -38,7 +38,7 @@ final class StorageGraph extends View {
         brush.setStyle(Paint.Style.STROKE);brush.setStrokeCap(Paint.Cap.ROUND);
         RectF track=new RectF(cx-r,cy-r,cx+r,cy+r);float start=138,angle=264;
         brush.setStrokeWidth(a.dp(11));brush.setColor(a.dark?0xff423955:0xffded6f0);c.drawArc(track,start,angle,false,brush);
-        float progress=(float)used/total;
+        float progress=(float)StorageUnits.fraction(used,total);
         SweepGradient glow=new SweepGradient(cx,cy,new int[]{0xff8061ff,0xffad66ff,0xff467ff7,0xff37c1d0,0xff8061ff},null);
         Matrix turn=new Matrix();turn.setRotate(start,cx,cy);glow.setLocalMatrix(turn);
         brush.setShader(glow);c.drawArc(track,start,angle*progress*fraction,false,brush);brush.setShader(null);
@@ -54,7 +54,7 @@ final class StorageGraph extends View {
         caption(c,a.capacityText(total-used)+" available",cx,cy+r+a.dp(18),12,a.sub,false);
         float x=a.dp(18),width=w-2*x;
         for(int i=0;i<sizes.length;i++)if(sizes[i]>0){
-            float end=x+width*sizes[i]/indexed*fraction;
+            float end=x+width*(float)StorageUnits.fraction(sizes[i],indexed)*fraction;
             brush.setColor(colors[i]);if(end-x>2)c.drawRoundRect(x,h-a.dp(23),end-2,h-a.dp(14),a.dp(3),a.dp(3),brush);x=end;
         }
     }
@@ -72,7 +72,7 @@ final class StorageGraph extends View {
             text.addView(a.label(a.types[n],14));a.gap(text,6);
             ProgressBar bar=new ProgressBar(a,null,android.R.attr.progressBarStyleHorizontal);
             bar.setProgressTintList(android.content.res.ColorStateList.valueOf(a.typeColors[n]));
-            bar.setMax(1000);bar.setProgress((int)(1000.0*bytes[n]/graph.indexed),a.ui.enabled());
+            bar.setMax(1000);bar.setProgress((int)(1000.0*StorageUnits.fraction(bytes[n],graph.indexed)),a.ui.enabled());
             text.addView(bar,new LinearLayout.LayoutParams(-1,v.dp(5)));row.addView(text,new LinearLayout.LayoutParams(0,-2,1));
             row.addView(a.text(a.size(bytes[n]),13,a.fg,true));row.setOnClickListener(view->{panel.close();a.navigate(a.types[n]);});
             a.ui.press(row,"storage");group.addView(row);
