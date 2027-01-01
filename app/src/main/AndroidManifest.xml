@@ -1,0 +1,19 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.viora.files">
+<uses-sdk android:minSdkVersion="29" android:targetSdkVersion="35"/>
+<uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="29"/>
+<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29"/>
+<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+<!-- Match local APK package names to installed applications, including apps without launchers. -->
+<uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+<uses-permission android:name="android.permission.INTERNET" />
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+<queries><intent><action android:name="android.intent.action.VIEW"/><data android:mimeType="*/*"/></intent></queries>
+<application android:usesCleartextTraffic="false" android:label="Viora Files" android:theme="@style/AppTheme" android:icon="@drawable/ic_launcher" android:allowBackup="false" android:requestLegacyExternalStorage="true" android:supportsRtl="true">
+<activity android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden" android:name=".MainActivity" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity>
+<provider android:name=".ShareProvider" android:authorities="com.viora.files.files" android:exported="false" android:grantUriPermissions="true"/>
+<service android:name=".TrashJob" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="false"/>
+<service android:name=".GuardJob" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="false"/>
+</application>
+</manifest>
